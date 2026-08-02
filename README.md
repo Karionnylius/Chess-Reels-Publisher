@@ -1,36 +1,33 @@
-# Privacy Policy — Chess Reels Publisher
+# Homepage for OAuth verification
 
-_Last updated: 02/08/2026
+These two files (`index.html`, `privacy.html`) fix the two Google verification
+errors and give you a Privacy Policy URL that Meta also needs.
 
-Chess Reels Publisher ("we", "the app") is a private tool operated by
-Karim that renders short chess videos and publishes them to social
-media accounts **that we own and control**.
+## Publish them
+Push them to your GitHub Pages repo so they serve at:
+- Home:    `https://karionnylius.github.io/Chess-Reels-Publisher/`
+- Privacy: `https://karionnylius.github.io/Chess-Reels-Publisher/privacy.html`
 
-## What the app does
-The app generates video files locally and, at the operator's request, uploads
-them to the operator's own **YouTube channel**, **Instagram** and **Facebook
-Page** using those platforms' official APIs.
+```bash
+# in your Chess-Reels-Publisher repo (Pages enabled on the main branch)
+cp /path/to/docs/homepage/index.html   ./index.html
+cp /path/to/docs/homepage/privacy.html ./privacy.html
+git add index.html privacy.html && git commit -m "OAuth homepage + privacy" && git push
+```
 
-## Data we access
-- **Account access tokens** for the operator's own YouTube/Instagram/Facebook
-  accounts, used solely to upload videos the operator created. Tokens are stored
-  as environment variables/secrets on the operator's server and are never shared.
-- **Video files and captions** created by the operator.
+## Fix "app name does not match" (verification issue #2)
+The page title/heading is **"Chess Reels Publisher"**. Set the **App name** in the
+Google OAuth consent screen to the exact same text (rename it from "Chess"). Now
+they match.
 
-We do **not** collect, store, sell, or share personal data of any other person.
-We do not access followers, messages, comments, or audience data. We do not use
-the APIs to read or scrape third-party content.
+## Fix "home page is not registered to you" (verification issue #1)
+Prove you own `karionnylius.github.io` in **Google Search Console**:
 
-## Data retention & deletion
-Access tokens live only on the operator's server and can be revoked at any time
-from the respective platform's settings (Google Account permissions / Meta
-Business settings). Rendered videos are stored on the operator's server and may
-be deleted at any time. To request deletion of any data, contact
-karim.nafili@gmail.com
-
-## Third parties
-Uploads are transmitted only to YouTube (Google), Instagram and Facebook (Meta)
-via their official APIs, subject to their own terms and privacy policies.
-
-## Contact
-Questions: karim.nafili@gmail.com
+1. Go to <https://search.google.com/search-console> → **Add property** →
+   **URL prefix** → enter `https://karionnylius.github.io/Chess-Reels-Publisher/`.
+2. Choose the **HTML tag** method → copy the
+   `<meta name="google-site-verification" content="...">` tag.
+3. Paste it into `index.html` where the comment marks it, commit + push, wait a
+   minute for Pages to redeploy, then click **Verify** in Search Console.
+4. Back in Google Cloud → Branding, set the **Home page** to the URL above and the
+   **Privacy Policy** to the `privacy.html` URL, then re-request verification.
