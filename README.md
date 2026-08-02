@@ -2,10 +2,6 @@
 
 _Last updated: 02/08/2026
 
-> Fill in the `{{...}}` placeholders, then **host this at a public HTTPS URL**
-> (e.g. GitHub Pages, or any static host). Meta App Review and Google OAuth
-> verification both require a reachable Privacy Policy URL.
-
 Chess Reels Publisher ("we", "the app") is a private tool operated by
 Karim that renders short chess videos and publishes them to social
 media accounts **that we own and control**.
